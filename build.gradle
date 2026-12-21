@@ -1,0 +1,19 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT' }
+def mc = project.findProperty('mc') ?: '26.2'
+def deps = [
+  '26.2': [loader: '0.19.3', range: '>=26.2 <26.3'],
+  '26.4': [loader: '0.20.1', range: '>=26.4 <26.5'],
+][mc]
+version = "1.0.0+${mc}"
+group = 'dev.instaplace'
+base { archivesName = 'insta-place' }
+dependencies {
+  minecraft "com.mojang:minecraft:${mc}"
+  implementation "net.fabricmc:fabric-loader:${deps.loader}"
+}
+tasks.withType(JavaCompile).configureEach { it.options.release = 25 }
+processResources {
+  inputs.property 'version', project.version
+  inputs.property 'range', deps.range
+  filesMatching('fabric.mod.json') { expand 'version': project.version, 'range': deps.range }
+}

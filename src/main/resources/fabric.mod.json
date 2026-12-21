@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "instaplace",
+  "version": "${version}",
+  "name": "Insta Place",
+  "description": "Hold the place button with a block to place one every tick. A quick single click still places just one block.",
+  "authors": ["SubToFeralsloth11"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["instaplace.mixins.json"],
+  "breaks": { "fastplace": "*" },
+  "depends": { "fabricloader": ">=0.19", "minecraft": "${range}" }
+}
